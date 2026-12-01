@@ -87,12 +87,6 @@ main { max-width: 1080px; margin: 0 auto; padding: 24px 16px; }
   text-decoration: underline dotted var(--learn); text-underline-offset: 3px; }
 .term:hover { color: var(--learn); }
 .row { grid-template-columns: 110px repeat(16, minmax(28px, 1fr)); }
-.label { display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: none;
-  border: 1px solid var(--border); border-radius: 6px; color: #ddd; text-align: left; transition: background .1s; }
-.label span { display: flex; flex-direction: column; line-height: 1.1; font-size: 13px; }
-.label small { color: var(--text-muted); font-size: 11px; }
-.label.hit { background: var(--on); color: var(--bg); }
-.label.hit small { color: var(--bg); }
 kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px;
   font: 600 11px ui-monospace, monospace; border: 1px solid #555; border-bottom-width: 2px; border-radius: 4px; background: #222; color: #eee; }
 .ruler .term { font-size: 11px; }
@@ -100,3 +94,22 @@ main[hidden] { display: none; }
 .flash-target { outline: 2px solid var(--learn); outline-offset: 4px; border-radius: 8px; transition: outline-color 1s; }
 @keyframes pulse-pop { from { transform: scale(1.25); } to { transform: scale(1); } }
 .pulse-pop { animation: pulse-pop .18s ease-out; }
+/* Cabecera de pista: tecla para tocar + nombre + sonido elegido */
+.row { grid-template-columns: 172px repeat(16, minmax(28px, 1fr)); }
+.track-head { display: flex; align-items: stretch; min-height: 40px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; transition: background .1s; }
+.track-head.hit { background: var(--on); }
+.track-play { display: grid; place-items: center; padding: 0 8px; background: none; border: 0; border-right: 1px solid var(--border); cursor: pointer; }
+.track-play:hover { background: var(--accent); }
+.track-pick { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 2px 22px 2px 8px; background: none; border: 0; text-align: left; color: #eee; cursor: pointer; }
+.track-pick:hover { background: var(--accent); }
+.track-name { font-size: 13px; font-weight: 600; line-height: 1.2; }
+.track-name small { font-weight: 400; color: var(--text-muted); }
+.track-sound { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track-chev { position: absolute; right: 6px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%); color: var(--text-muted); }
+.track-head.hit .track-name, .track-head.hit .track-sound, .track-head.hit small { color: var(--bg); }
+@media (max-width: 640px) {
+  .row { grid-template-columns: 64px repeat(16, minmax(24px, 1fr)); }
+  .track-name, .track-sound { display: none; }
+  .track-pick { padding: 0; }
+  .track-chev { position: static; transform: none; margin: auto; }
+}

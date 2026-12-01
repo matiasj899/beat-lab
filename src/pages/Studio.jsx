@@ -24,8 +24,24 @@ export default function Studio({ hidden }) {
   const [focus, setFocus] = useState(null)
   const [audioHint, setAudioHint] = useState(false)
   const [flash, setFlash] = useState({})
+  const [sounds, setSounds] = useState(engine.getSounds)
+  const [loading, setLoading] = useState('')
+  const [failed, setFailed] = useState([])
   const patternRef = useRef(pattern)
   patternRef.current = pattern
+
+  // Cargar los samples al abrir el Estudio. Si alguno falla, esa pista usa el sonido sintetizado.
+  useEffect(() => {
+    engine.loadSamples((done, total, bad) => setLoading(done < total ? `${done}/${total}` : ''))
+      .then((bad) => {
+        setFailed(bad)
+        const fixed = Object.fromEntries(Object.entries(engine.getSounds()).map(([t, id]) => [t, bad.includes(id) ? 'synth' : id]))
+        Object.entries(fixed).forEach(([t, id]) => engine.setSound(t, id))
+        setSounds(fixed)
+      })
+  }, [])
+
+  function changeSound(track, id) { engine.setSound(track, id); setSounds(engine.getSounds()) }
 
   useEffect(() => engine.setBpm(bpm), [bpm])
   useEffect(() => engine.setSwing(swing), [swing])
@@ -88,9 +104,11 @@ export default function Studio({ hidden }) {
       </header>
       <Transport playing={playing} onToggle={togglePlay} bpm={bpm} onBpm={setBpm} swing={swing}
         onSwing={setSwing} learn={learn} bpmRange={boomBap.bpmRange} onHover={hover} />
+      {loading && <p className="hint">Cargando sonidos {loading}…</p>}
       {learn && audioHint && <p className="hint">🔈 <RichText text={boomBap.lessons.topics.audio} /></p>}
       <div className="workspace">
         <Sequencer pattern={pattern} currentStep={step} onToggle={toggle} flash={flash}
+          sounds={sounds} onSound={changeSound} failed={failed}
           learn={learn} lessons={boomBap.lessons} onHover={hover} />
         {learn && <LessonCard focus={focus} currentStep={step} pattern={pattern} lessons={boomBap.lessons} />}
       </div>
