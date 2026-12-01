@@ -1,15 +1,14 @@
 import Pad from './Pad.jsx'
 import { Term } from './Term.jsx'
-import { cn } from '@/lib/utils'
+import TrackHeader from './TrackHeader.jsx'
 import { plain } from '@/learn/glossary'
-import { TRACKS, hit } from '../audio/engine.js'
+import { TRACKS } from '../audio/engine.js'
 
 const COUNT = ['e', '&', 'a']
 export const countLabel = (i) => (i % 4 === 0 ? String(i / 4 + 1) : COUNT[(i % 4) - 1])
 export const KEYS = { kick: 'A', snare: 'S', hihat: 'D' }
-const NAMES = { kick: 'bombo', snare: 'caja', hihat: 'platillos' }
 
-export default function Sequencer({ pattern, currentStep, onToggle, learn, lessons, onHover, flash }) {
+export default function Sequencer({ pattern, currentStep, onToggle, learn, lessons, onHover, flash, sounds, onSound, failed }) {
   return (
     <div className="seq-grid">
       {learn && (
@@ -22,12 +21,8 @@ export default function Sequencer({ pattern, currentStep, onToggle, learn, lesso
       )}
       {TRACKS.map((t) => (
         <div className="row" key={t}>
-          <button className={cn('label', flash[t] && 'hit')} onClick={() => hit(t)}
-            onMouseEnter={() => learn && onHover({ topic: t })}
-            aria-label={`Tocar ${t} (${NAMES[t]}), tecla ${KEYS[t]}`}>
-            <kbd>{KEYS[t]}</kbd>
-            <span>{t}{learn && <small>{NAMES[t]}</small>}</span>
-          </button>
+          <TrackHeader track={t} keyName={KEYS[t]} sound={sounds[t]} onSound={onSound} failed={failed}
+            flash={flash[t]} learn={learn} onHover={onHover} />
           {pattern[t].map((on, i) => {
             const lesson = learn && on ? lessons.steps[t]?.[i] : null
             return (

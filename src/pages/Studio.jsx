@@ -5,7 +5,6 @@ import * as engine from '../audio/engine.js'
 import Sequencer from '../components/Sequencer.jsx'
 import Transport from '../components/Transport.jsx'
 import HumPanel from '../components/HumPanel.jsx'
-import SoundPicker from '../components/SoundPicker.jsx'
 import LessonCard from '../components/LessonCard.jsx'
 import { GraduationCap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -105,9 +104,11 @@ export default function Studio({ hidden }) {
       </header>
       <Transport playing={playing} onToggle={togglePlay} bpm={bpm} onBpm={setBpm} swing={swing}
         onSwing={setSwing} learn={learn} bpmRange={boomBap.bpmRange} onHover={hover} />
+      {loading && <p className="hint">Cargando sonidos {loading}…</p>}
       {learn && audioHint && <p className="hint">🔈 <RichText text={boomBap.lessons.topics.audio} /></p>}
       <div className="workspace">
         <Sequencer pattern={pattern} currentStep={step} onToggle={toggle} flash={flash}
+          sounds={sounds} onSound={changeSound} failed={failed}
           learn={learn} lessons={boomBap.lessons} onHover={hover} />
         {learn && <LessonCard focus={focus} currentStep={step} pattern={pattern} lessons={boomBap.lessons} />}
       </div>
@@ -115,7 +116,6 @@ export default function Studio({ hidden }) {
         <Button variant="secondary" onClick={loadBoomBap}>Cargar ejemplo: {boomBap.name}</Button>
         <Button variant="outline" onClick={() => setPattern(empty())}>Limpiar</Button>
       </div>
-      <SoundPicker sounds={sounds} onChange={changeSound} loading={loading} failed={failed} learn={learn} />
       <HumPanel learn={learn} ensurePlaying={ensurePlaying} totalStep={totalStep} playing={playing} />
     </main>
   )
