@@ -1,5 +1,6 @@
-// Motor de audio: sin React. Sintetiza kick/snare/hihat hasta que en S2 lleguen samples.
+// Motor de audio: sin React. Toca samples reales de batería; si uno no carga, usa el sonido sintetizado.
 import * as Tone from 'tone'
+import { SAMPLES, SYNTH, TARGET_DB, defaultChoice, normalizeDb } from './samples.js'
 
 export const TRACKS = ['kick', 'snare', 'hihat']
 export const STEPS = 16
@@ -7,9 +8,52 @@ export const STEPS = 16
 let voices = null
 let sequence = null
 let stepCount = 0
+let out = null
+const getOut = () => (out ??= new Tone.Gain(0.8).toDestination())
+
+// ---------- Samples ----------
+const players = {} // id -> Tone.Player (solo los que cargaron bien)
+let choice = defaultChoice()
+
+/** Carga todos los samples del catálogo. onProgress(cargados, total, fallidos[]). */
+export async function loadSamples(onProgress) {
+  const all = Object.entries(SAMPLES).flatMap(([track, list]) => list.map((s) => ({ ...s, track })))
+  const failed = []
+  let done = 0
+  await Promise.all(all.map((s) => new Promise((resolve) => {
+    const p = new Tone.Player({
+      url: `${import.meta.env.BASE_URL}samples/${s.file}`,
+      onload: () => {
+        // Normalizar: que todos los samples tengan el mismo pico, así cambiar de sonido no cambia el volumen.
+        const data = p.buffer.getChannelData(0)
+        let peak = 0
+        for (let i = 0; i < data.length; i++) peak = Math.max(peak, Math.abs(data[i]))
+        p.volume.value = normalizeDb(peak, TARGET_DB[s.track])
+        players[s.id] = p
+        onProgress?.(++done, all.length, failed); resolve()
+      },
+      onerror: () => { failed.push(s.id); p.dispose(); onProgress?.(++done, all.length, failed); resolve() },
+    }).connect(getOut())
+  })))
+  return failed
+}
+
+/** Elige qué sonido usa cada pista: un id del catálogo o "synth". */
+export function setSound(track, id) { choice = { ...choice, [track]: id } }
+export const getSounds = () => choice
+
+/** Escuchar un sonido puntual (sample o sintetizado) sin cambiar la elección de la pista. */
+export async function audition(track, id) {
+  await Tone.start()
+  voices ??= createVoices()
+  const prev = choice
+  choice = { ...choice, [track]: id }
+  trigger(track, Tone.now())
+  choice = prev
+}
 
 function createVoices() {
-  const out = new Tone.Gain(0.8).toDestination()
+  const out = getOut()
   return {
     // Kick: membrana con caída de pitch rápida = golpe grave con "punch".
     kick: new Tone.MembraneSynth({ pitchDecay: 0.05, octaves: 6,
@@ -25,6 +69,8 @@ function createVoices() {
 }
 
 function trigger(track, time) {
+  const p = choice[track] !== SYNTH && players[choice[track]]
+  if (p) { p.start(time); return }
   if (track === 'kick') voices.kick.triggerAttackRelease('C1', '8n', time)
   else voices[track].triggerAttackRelease('16n', time)
 }

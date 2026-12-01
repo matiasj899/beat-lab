@@ -11,7 +11,7 @@ export const CHAPTERS = [
     id: 'bateria',
     title: '2. La batería: los tres sonidos básicos',
     intro: 'Un beat de hip hop se arma, como mínimo, con tres sonidos de batería. Cada uno cumple un rol: el grave da peso, la caja marca el ritmo y los platillos lo llenan.',
-    terms: ['kick', 'snare', 'hihat'],
+    terms: ['kick', 'snare', 'hihat', 'sample'],
     try: 'Apretá A, S y D (en cualquier página) para escuchar cada uno.',
   },
   {

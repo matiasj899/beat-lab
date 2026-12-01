@@ -77,6 +77,10 @@ export const GLOSSARY = {
     title: 'Loop',
     text: 'Un pedazo de música que se repite una y otra vez sin cortes. Esta grilla es un loop de un {{compas|compás}}.',
   },
+  sample: {
+    title: 'Sample',
+    text: 'Una grabación cortita de un sonido real (un golpe de bombo, una caja, una frase de un disco) que después se dispara como si fuera un instrumento. El hip hop nació así: los productores grababan pedacitos de discos y baterías con máquinas como la MPC. Un sonido "sintetizado", en cambio, lo fabrica la computadora desde cero.',
+  },
   melodia: {
     title: 'Melodía',
     text: 'Una sucesión de {{nota|notas}} una detrás de otra: lo que tarareás o silbás de una canción. El ritmo dice "cuándo"; la melodía dice además "qué tan agudo o grave".',

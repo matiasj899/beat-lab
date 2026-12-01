@@ -5,6 +5,7 @@ import * as engine from '../audio/engine.js'
 import Sequencer from '../components/Sequencer.jsx'
 import Transport from '../components/Transport.jsx'
 import HumPanel from '../components/HumPanel.jsx'
+import SoundPicker from '../components/SoundPicker.jsx'
 import LessonCard from '../components/LessonCard.jsx'
 import { GraduationCap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -24,8 +25,24 @@ export default function Studio({ hidden }) {
   const [focus, setFocus] = useState(null)
   const [audioHint, setAudioHint] = useState(false)
   const [flash, setFlash] = useState({})
+  const [sounds, setSounds] = useState(engine.getSounds)
+  const [loading, setLoading] = useState('')
+  const [failed, setFailed] = useState([])
   const patternRef = useRef(pattern)
   patternRef.current = pattern
+
+  // Cargar los samples al abrir el Estudio. Si alguno falla, esa pista usa el sonido sintetizado.
+  useEffect(() => {
+    engine.loadSamples((done, total, bad) => setLoading(done < total ? `${done}/${total}` : ''))
+      .then((bad) => {
+        setFailed(bad)
+        const fixed = Object.fromEntries(Object.entries(engine.getSounds()).map(([t, id]) => [t, bad.includes(id) ? 'synth' : id]))
+        Object.entries(fixed).forEach(([t, id]) => engine.setSound(t, id))
+        setSounds(fixed)
+      })
+  }, [])
+
+  function changeSound(track, id) { engine.setSound(track, id); setSounds(engine.getSounds()) }
 
   useEffect(() => engine.setBpm(bpm), [bpm])
   useEffect(() => engine.setSwing(swing), [swing])
@@ -98,6 +115,7 @@ export default function Studio({ hidden }) {
         <Button variant="secondary" onClick={loadBoomBap}>Cargar ejemplo: {boomBap.name}</Button>
         <Button variant="outline" onClick={() => setPattern(empty())}>Limpiar</Button>
       </div>
+      <SoundPicker sounds={sounds} onChange={changeSound} loading={loading} failed={failed} learn={learn} />
       <HumPanel learn={learn} ensurePlaying={ensurePlaying} totalStep={totalStep} playing={playing} />
     </main>
   )

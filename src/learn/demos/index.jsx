@@ -1,6 +1,6 @@
 // Qué ilustración/ejemplo interactivo acompaña a cada concepto y a cada capítulo.
 import { BarDemo, PulseDemo, RhythmLayers, SubdivisionDemo, TimeSignature } from './rhythm.jsx'
-import { DrumKit } from './drums.jsx'
+import { DrumKit, SampleVsSynth } from './drums.jsx'
 import { BackbeatDemo, BoomBapDemo, GridAnatomy, GrooveHero, LoopCircle, StepDemo, SwingDemo, SyncopationDemo } from './groove.jsx'
 import { MelodyDemo, NoteDemo, OctaveDemo, PitchHero, QuantizeDemo, ScaleDemo } from './melody.jsx'
 
@@ -15,6 +15,7 @@ export const TERM_DEMOS = {
   kick: () => <DrumKit highlight="kick" />,
   snare: () => <DrumKit highlight="snare" />,
   hihat: () => <DrumKit highlight="hihat" />,
+  sample: () => <SampleVsSynth />,
   paso: () => <StepDemo />,
   loop: () => <LoopCircle />,
   backbeat: () => <BackbeatDemo />,

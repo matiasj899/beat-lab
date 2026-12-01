@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { hit } from '@/audio/engine'
+import { audition, hit } from '@/audio/engine'
+import { defaultChoice } from '@/audio/samples'
 
 const PARTS = {
   kick: { label: 'Kick · bombo', key: 'A', sound: '"bum"' },
@@ -50,6 +51,24 @@ export function DrumKit({ highlight = 'all' }) {
           <span key={p} className="mr-2"><kbd>{v.key}</kbd> {v.sound}</span>
         ))}
       </p>
+    </div>
+  )
+}
+
+/** Comparar el mismo golpe sintetizado vs. sample (grabación real). */
+export function SampleVsSynth() {
+  const rows = [['kick', 'Bombo'], ['snare', 'Caja'], ['hihat', 'Platillos']]
+  return (
+    <div className="space-y-2 rounded-lg border border-dashed border-learn/40 bg-background/60 p-4">
+      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-learn">🎧 Compará</p>
+      {rows.map(([t, name]) => (
+        <div key={t} className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="w-20">{name}</span>
+          <button className="rounded-md border px-3 py-1 hover:border-learn" onClick={() => audition(t, 'synth')}>🤖 Sintetizado</button>
+          <button className="rounded-md border px-3 py-1 hover:border-learn" onClick={() => audition(t, defaultChoice()[t])}>🎙️ Sample</button>
+        </div>
+      ))}
+      <p className="text-sm text-muted-foreground">El sintetizado es una imitación hecha con matemática; el sample es la grabación de un tambor de verdad.</p>
     </div>
   )
 }
