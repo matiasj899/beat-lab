@@ -81,6 +81,38 @@ export const GLOSSARY = {
     title: 'Sample',
     text: 'Una grabación cortita de un sonido real (un golpe de bombo, una caja, una frase de un disco) que después se dispara como si fuera un instrumento. El hip hop nació así: los productores grababan pedacitos de discos y baterías con máquinas como la MPC. Un sonido "sintetizado", en cambio, lo fabrica la computadora desde cero.',
   },
+  mezcla: {
+    title: 'Mezcla',
+    text: 'Ajustar cómo suena cada instrumento junto con los demás: qué tan fuerte ({{volumen|volumen}}), de qué lado ({{paneo|paneo}}) y con qué color. Una buena mezcla hace que todo se escuche claro sin que nada tape a lo demás.',
+  },
+  volumen: {
+    title: 'Volumen',
+    text: 'Qué tan fuerte suena una pista. Se mide en {{decibel|decibeles}} (dB). En un beat no todo va igual de fuerte: lo importante (bombo, caja) adelante y el acompañamiento (platillos) más atrás.',
+  },
+  decibel: {
+    title: 'Decibel (dB)',
+    text: 'La unidad para medir volumen. 0 dB es "sin cambios"; números negativos bajan (-6 dB se escucha bastante más bajo) y positivos suben. No es lineal: subir 10 dB se siente como "el doble de fuerte".',
+  },
+  paneo: {
+    title: 'Paneo',
+    text: 'Dónde se ubica un sonido entre el parlante izquierdo y el derecho. C = centro (sale igual por los dos), I = izquierda, D = derecha. Repartir los sonidos a los costados deja lugar en el centro para lo más importante.',
+  },
+  estereo: {
+    title: 'Estéreo',
+    text: 'Sonido con dos canales, izquierdo y derecho, como tus dos oídos. Gracias al estéreo un sonido puede "estar" a un costado. Con auriculares se nota mucho más.',
+  },
+  mute: {
+    title: 'Mute (M)',
+    text: 'Silenciar una pista sin borrarla. Lo que programaste sigue ahí; solo deja de sonar hasta que lo vuelvas a activar.',
+  },
+  solo: {
+    title: 'Solo (S)',
+    text: 'Escuchar una pista sola, silenciando todas las demás. Si ponés varias en solo, suenan solo esas.',
+  },
+  medidor: {
+    title: 'Medidor de nivel',
+    text: 'La barrita que sube y baja con el sonido. Muestra cuánto suena una pista en cada momento. Si llega al rojo, está demasiado fuerte y puede distorsionar.',
+  },
   melodia: {
     title: 'Melodía',
     text: 'Una sucesión de {{nota|notas}} una detrás de otra: lo que tarareás o silbás de una canción. El ritmo dice "cuándo"; la melodía dice además "qué tan agudo o grave".',

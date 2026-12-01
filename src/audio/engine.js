@@ -1,6 +1,7 @@
 // Motor de audio: sin React. Toca samples reales de batería; si uno no carga, usa el sonido sintetizado.
 import * as Tone from 'tone'
 import { SAMPLES, SYNTH, TARGET_DB, defaultChoice, normalizeDb } from './samples.js'
+import { channel } from './mixer.js'
 
 export const TRACKS = ['kick', 'snare', 'hihat']
 export const STEPS = 16
@@ -8,8 +9,6 @@ export const STEPS = 16
 let voices = null
 let sequence = null
 let stepCount = 0
-let out = null
-const getOut = () => (out ??= new Tone.Gain(0.8).toDestination())
 
 // ---------- Samples ----------
 const players = {} // id -> Tone.Player (solo los que cargaron bien)
@@ -33,7 +32,7 @@ export async function loadSamples(onProgress) {
         onProgress?.(++done, all.length, failed); resolve()
       },
       onerror: () => { failed.push(s.id); p.dispose(); onProgress?.(++done, all.length, failed); resolve() },
-    }).connect(getOut())
+    }).connect(channel(s.track))
   })))
   return failed
 }
@@ -53,18 +52,17 @@ export async function audition(track, id) {
 }
 
 function createVoices() {
-  const out = getOut()
   return {
     // Kick: membrana con caída de pitch rápida = golpe grave con "punch".
     kick: new Tone.MembraneSynth({ pitchDecay: 0.05, octaves: 6,
-      envelope: { attack: 0.001, decay: 0.4, sustain: 0 } }).connect(out),
+      envelope: { attack: 0.001, decay: 0.4, sustain: 0 } }).connect(channel('kick')),
     // Snare: ruido blanco corto = el "crack" del parche.
     snare: new Tone.NoiseSynth({ noise: { type: 'white' },
-      envelope: { attack: 0.001, decay: 0.18, sustain: 0 } }).connect(out),
+      envelope: { attack: 0.001, decay: 0.18, sustain: 0 } }).connect(channel('snare')),
     // Hi-hat: ruido filtrado agudo, muy corto (hat cerrado).
     hihat: new Tone.NoiseSynth({ noise: { type: 'white' },
       envelope: { attack: 0.001, decay: 0.04, sustain: 0 }, volume: -12 })
-      .connect(new Tone.Filter(8000, 'highpass').connect(out)),
+      .connect(new Tone.Filter(8000, 'highpass').connect(channel('hihat'))),
   }
 }
 

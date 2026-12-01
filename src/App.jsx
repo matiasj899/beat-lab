@@ -24,7 +24,7 @@ export default function App() {
   return (
     <>
       <nav className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-[1080px] items-center gap-2 px-4 py-3">
+        <div className="mx-auto flex max-w-[1240px] items-center gap-2 px-4 py-3">
           <a href="#/" className="mr-4 text-xl font-bold tracking-tight">beat-lab</a>
           <a href="#/" className={link('estudio')}><AudioLines className="size-4" /> Estudio</a>
           <a href="#/teoria" className={link('teoria')}><BookOpen className="size-4" /> Teoría</a>

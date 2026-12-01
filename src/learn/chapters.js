@@ -47,4 +47,11 @@ export const CHAPTERS = [
     intro: 'Trucos que usan los programas de música para que grabar y tocar sea más fácil.',
     terms: ['metronomo', 'cuantizar'],
   },
+  {
+    id: 'mezcla',
+    title: '8. La mezcla',
+    intro: 'Con los sonidos elegidos, falta ubicarlos: qué tan fuerte suena cada uno y de qué lado. Eso es {{mezcla|mezclar}}. Cada fila del Estudio tiene sus controles al final: M, S, volumen, paneo y medidor.',
+    terms: ['mezcla', 'volumen', 'decibel', 'paneo', 'estereo', 'mute', 'solo', 'medidor'],
+    try: 'En el Estudio, cargá el ejemplo, poné el hi-hat en solo (S) y movele el paneo con auriculares puestos.',
+  },
 ]
