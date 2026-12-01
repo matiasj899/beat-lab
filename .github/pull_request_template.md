@@ -11,5 +11,5 @@
 
 - [ ] `npm test` pasa
 - [ ] `npm run build` pasa
-- [ ] Lo probé en el navegador
+- [ ] Lo probé en la vista previa de Vercel (o en local)
 - [ ] Si agrega un concepto musical, tiene su explicación en el glosario (y si se puede, una demo en Teoría)
