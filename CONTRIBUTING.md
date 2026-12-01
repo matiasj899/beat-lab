@@ -14,7 +14,7 @@
 3. **Commits chicos** con mensajes que digan qué cambia y por qué, con el mismo prefijo:
    `feat: cargar samples reales de batería`, `fix: el swing no se aplicaba al hi-hat`.
 4. **PR** hacia `main`. Completar la plantilla y mencionar el issue con `Closes #12` para que se cierre solo al mergear.
-5. **CI**: GitHub Actions corre `npm test` y `npm run build` en cada PR. Si falla, no se mergea.
+5. **CI**: GitHub Actions corre `npm test` y `npm run build` en cada PR. Vercel también corre los tests antes de construir la vista previa, así que el check **Vercel** queda en rojo si un test falla. Si alguno falla, no se mergea.
 6. **Vista previa**: Vercel publica la rama del PR en una URL temporal y la comenta en el PR. Probá ahí el cambio (también desde el celular) antes de mergear.
 7. **Revisión**: leer el diff completo en GitHub antes de mergear (en un equipo, lo revisa otra persona).
 8. **Merge** con *Squash and merge*: el PR entra a `main` como un solo commit prolijo, se borra la rama y Vercel actualiza el sitio publicado.
