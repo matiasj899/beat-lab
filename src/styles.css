@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Tokens de shadcn mapeados a la paleta de beat-lab (siempre oscuro). */
+:root {
+  --radius: 0.5rem;
+  --background: #141414;
+  --foreground: #eeeeee;
+  --card: #1d1d1d;
+  --card-foreground: #dddddd;
+  --popover: #222222;
+  --popover-foreground: #eeeeee;
+  --primary: #e8a33d;
+  --primary-foreground: #141414;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #eeeeee;
+  --muted: #262626;
+  --muted-foreground: #aaaaaa;
+  --accent: #2f2f2f;
+  --accent-foreground: #4fc3d9;
+  --destructive: #e5484d;
+  --border: #333333;
+  --input: #444444;
+  --ring: #4fc3d9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-learn: #4fc3d9;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+}
+
+/* --- Estilos propios de beat-lab --- */
+:root { color-scheme: dark; font-family: system-ui, sans-serif;
+  --bg: #141414; --pad: #262626; --pad-beat: #3d3d3d; --on: #e8a33d; --learn: #4fc3d9; --text-muted: #aaa; }
+body { margin: 0; background: var(--bg); color: #eee; }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 16px; }
+.band { position: relative; height: 22px; }
+.band i { position: absolute; top: 0; height: 4px; background: var(--learn); border-radius: 2px; }
+.band small, .swingviz small { display: block; padding-top: 8px; color: var(--text-muted); font-size: 12px; }
+.band small.ok { color: var(--learn); }
+.swingviz .track { position: relative; height: 14px; border-bottom: 1px solid #444; }
+.swingviz .track span { position: absolute; bottom: 0; width: 3px; height: 14px; background: #888; transition: left .1s; }
+.swingviz .track span.odd { background: var(--learn); height: 9px; }
+.swingviz b { color: var(--learn); font-weight: 600; }
+.hint { color: var(--text-muted); font-size: 13px; margin: 0 0 12px; }
+.workspace { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.learning .workspace { grid-template-columns: minmax(0, 1fr) 260px; }
+.seq-grid { display: flex; flex-direction: column; gap: 6px; overflow-x: auto; }
+.row { display: grid; grid-template-columns: 70px repeat(16, minmax(28px, 1fr)); gap: 4px; }
+.ruler span { text-align: center; font-size: 11px; color: #777; }
+.ruler .beatnum { color: #eee; font-weight: 700; font-size: 13px; }
+.pad { aspect-ratio: 1; border: 0; border-radius: 4px; background: var(--pad); }
+.pad.beat { background: var(--pad-beat); }
+.pad.on { background: var(--on); }
+.pad.lesson { box-shadow: inset 0 0 0 3px var(--learn); }
+.pad.now { outline: 2px solid #fff; }
+@media (max-width: 760px) { .learning .workspace { grid-template-columns: 1fr; } }
+.term { background: none; border: 0; padding: 0; color: inherit; cursor: help;
+  text-decoration: underline dotted var(--learn); text-underline-offset: 3px; }
+.term:hover { color: var(--learn); }
+.row { grid-template-columns: 110px repeat(16, minmax(28px, 1fr)); }
+.label { display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: none;
+  border: 1px solid var(--border); border-radius: 6px; color: #ddd; text-align: left; transition: background .1s; }
+.label span { display: flex; flex-direction: column; line-height: 1.1; font-size: 13px; }
+.label small { color: var(--text-muted); font-size: 11px; }
+.label.hit { background: var(--on); color: var(--bg); }
+.label.hit small { color: var(--bg); }
+kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px;
+  font: 600 11px ui-monospace, monospace; border: 1px solid #555; border-bottom-width: 2px; border-radius: 4px; background: #222; color: #eee; }
+.ruler .term { font-size: 11px; }
+main[hidden] { display: none; }
+.flash-target { outline: 2px solid var(--learn); outline-offset: 4px; border-radius: 8px; transition: outline-color 1s; }
+@keyframes pulse-pop { from { transform: scale(1.25); } to { transform: scale(1); } }
+.pulse-pop { animation: pulse-pop .18s ease-out; }

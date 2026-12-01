@@ -1,0 +1,109 @@
+{
+  "name": "Boom bap clásico",
+  "bpm": 90,
+  "swing": 0.3,
+  "bpmRange": [
+    85,
+    95
+  ],
+  "tracks": {
+    "kick": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "snare": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "hihat": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  "lessons": {
+    "steps": {
+      "kick": {
+        "0": {
+          "tag": "Arranque",
+          "text": "El {{kick|bombo}} en el 1 marca dónde empieza el {{compas|compás}}. Es el golpe que le dice a tu cuerpo \"acá arranca\"."
+        },
+        "7": {
+          "tag": "Síncopa",
+          "text": "Este {{kick|bombo}} cae en la \"a\" del tiempo 2, justo antes del 3: no está en un número sino entre medio. Eso es una {{sincopa|síncopa}}, y hace que el bombo le \"conteste\" a la caja en vez de ir parejo."
+        },
+        "10": {
+          "tag": "Síncopa",
+          "text": "Otro {{kick|bombo}} entre medio, en el \"&\" del tiempo 3. Empuja hacia la caja del 4 y le da al {{boombap|boom bap}} su balanceo."
+        }
+      },
+      "snare": {
+        "4": {
+          "tag": "Backbeat",
+          "text": "La {{snare|caja}} en el tiempo 2. Junto con la del 4 forman el {{backbeat|backbeat}}: el \"bap\" del boom bap, donde bajás la cabeza."
+        },
+        "12": {
+          "tag": "Backbeat",
+          "text": "La {{snare|caja}} en el tiempo 4: el segundo golpe del {{backbeat|backbeat}}, que cierra el {{compas|compás}}."
+        }
+      },
+      "hihat": {
+        "15": {
+          "tag": "Adorno",
+          "text": "Un golpe extra de {{hihat|hi-hat}} en el último cuadradito. Es un adornito que \"empuja\" hacia la siguiente vuelta del {{loop|loop}}."
+        }
+      }
+    },
+    "topics": {
+      "grid": "La grilla es un {{compas|compás}} de {{4/4|4/4}}: 4 {{pulso|tiempos}}, cada uno partido en 4 {{semicorchea|semicorcheas}} = 16 {{paso|pasos}}. Cada fila es un instrumento.",
+      "conteo": "Arriba de la grilla está el {{conteo|conteo}}: los números 1, 2, 3 y 4 son los {{pulso|tiempos}}; \"e\", \"&\" y \"a\" son los pedacitos entre medio.",
+      "kick": "{{kick|Kick}}: el bombo, el \"bum\" grave. Apretá A para tocarlo.",
+      "snare": "{{snare|Snare}}: la caja, el \"pa\" seco. Apretá S para tocarla.",
+      "hihat": "{{hihat|Hi-hat}}: los platillos, el \"ts\". Acá va en {{corchea|corcheas}} (un cuadradito sí, uno no): marca el ritmo sin llenarlo todo. Apretá D para tocarlo.",
+      "swing": "El {{swing|swing}} atrasa un poquito los pedacitos \"e\" y \"a\". La rayita de abajo te muestra cuánto. Según cuánto lo subas suena {{cuadrado|cuadrado}}, con {{groove|groove}} o {{shuffle|shuffle}}.",
+      "bpm": "Los {{bpm|BPM}} son la velocidad. El {{boombap|boom bap}} suele ir entre 85 y 95: lento como para que se sientan el bombo y la caja, y con lugar para rapear encima.",
+      "audio": "Los navegadores no dejan sonar nada hasta que hacés un clic o apretás una tecla, para que ninguna página te grite de golpe. Por eso el sonido arranca recién cuando tocás Play (o A, S, D)."
+    }
+  }
+}
