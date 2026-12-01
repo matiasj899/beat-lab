@@ -3,6 +3,8 @@ import { RichText } from '../components/Term.jsx'
 import { KEYS } from '../components/Sequencer.jsx'
 import * as engine from '../audio/engine.js'
 import Sequencer from '../components/Sequencer.jsx'
+import { DEFAULT_CHANNEL } from '../components/TrackMixer.jsx'
+import * as mixer from '../audio/mixer.js'
 import Transport from '../components/Transport.jsx'
 import HumPanel from '../components/HumPanel.jsx'
 import LessonCard from '../components/LessonCard.jsx'
@@ -11,6 +13,7 @@ import { Button } from '@/components/ui/button'
 import { Toggle } from '@/components/ui/toggle'
 import boomBap from '../patterns/boom-bap.json'
 
+const flatMix = () => Object.fromEntries(engine.TRACKS.map((t) => [t, { ...DEFAULT_CHANNEL }]))
 const empty = () => Object.fromEntries(engine.TRACKS.map((t) => [t, Array(engine.STEPS).fill(0)]))
 
 export default function Studio({ hidden }) {
@@ -27,6 +30,7 @@ export default function Studio({ hidden }) {
   const [sounds, setSounds] = useState(engine.getSounds)
   const [loading, setLoading] = useState('')
   const [failed, setFailed] = useState([])
+  const [mix, setMix] = useState(flatMix)
   const patternRef = useRef(pattern)
   patternRef.current = pattern
 
@@ -40,6 +44,9 @@ export default function Studio({ hidden }) {
         setSounds(fixed)
       })
   }, [])
+
+  useEffect(() => mixer.applyMix(mix), [mix])
+  const changeMix = (track, patch) => setMix((m) => ({ ...m, [track]: { ...m[track], ...patch } }))
 
   function changeSound(track, id) { engine.setSound(track, id); setSounds(engine.getSounds()) }
 
@@ -89,6 +96,7 @@ export default function Studio({ hidden }) {
   function loadBoomBap() {
     setPattern(structuredClone(boomBap.tracks))
     setBpm(boomBap.bpm); setSwing(boomBap.swing)
+    setMix(Object.fromEntries(engine.TRACKS.map((t) => [t, { ...DEFAULT_CHANNEL, ...boomBap.mix?.[t] }])))
   }
 
   const hover = learn ? setFocus : () => {}
@@ -108,13 +116,14 @@ export default function Studio({ hidden }) {
       {learn && audioHint && <p className="hint">🔈 <RichText text={boomBap.lessons.topics.audio} /></p>}
       <div className="workspace">
         <Sequencer pattern={pattern} currentStep={step} onToggle={toggle} flash={flash}
-          sounds={sounds} onSound={changeSound} failed={failed}
+          sounds={sounds} onSound={changeSound} failed={failed} mix={mix} onMix={changeMix}
           learn={learn} lessons={boomBap.lessons} onHover={hover} />
         {learn && <LessonCard focus={focus} currentStep={step} pattern={pattern} lessons={boomBap.lessons} />}
       </div>
       <div className="my-5 flex gap-2">
         <Button variant="secondary" onClick={loadBoomBap}>Cargar ejemplo: {boomBap.name}</Button>
         <Button variant="outline" onClick={() => setPattern(empty())}>Limpiar</Button>
+        <Button variant="ghost" onClick={() => setMix(flatMix())}>Mezcla en cero</Button>
       </div>
       <HumPanel learn={learn} ensurePlaying={ensurePlaying} totalStep={totalStep} playing={playing} />
     </main>

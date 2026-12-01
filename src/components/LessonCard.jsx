@@ -6,6 +6,7 @@ import { TRACKS } from '../audio/engine.js'
 const TOPIC_TITLES = {
   swing: 'Swing', bpm: 'Velocidad', audio: '¿Por qué hace falta un clic?', conteo: 'El conteo',
   kick: 'Kick', snare: 'Snare', hihat: 'Hi-hat', grid: 'La grilla',
+  volumen: 'Volumen', paneo: 'Paneo', mute: 'Mute (M)', solo: 'Solo (S)', medidor: 'Medidor de nivel',
 }
 
 function Intro() {
